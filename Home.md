@@ -1,0 +1,83 @@
+# 🍏 Jammies - Datapack Guide
+The mod allows you to add **new lids** and custom jam recipes using datapacks.
+
+---
+
+## Adding a new Lid
+To add a new lid, create a JSON file inside:  
+```data/<your_namespace>/jammies/lid_properties/yourlid.json```
+
+### Example: 
+
+```json
+{
+  "lid_item": {
+    "item": "tfc:jar_lid"
+  },
+  "return_chance": 0.75,
+  "translation_key": "jammies.tfc.jar_lid"
+}
+```
+### Fields
+- `lid_item` : The item to use as a lid. Must reference an existing item.
+- `return_chance` : Chance (between 0.0 – 1.0) for the lid to be returned when unsealing. 
+- `translation_key` (optional) : Custom name translation key for the lid. If not included, the default item name is used. 
+
+After adding your lid, include it in the ```jammies:lids``` item tag:
+```data/jammies/tags/item/lids.json```
+```json
+{
+  "replace": false,
+  "values": [
+    "yourmod:custom_lid"
+  ]
+}
+```
+
+
+## Adding Custom Jam Recipes
+Jammies introduces two new recipe types:
+- `jammies:jar_sealing`
+- `jammies:jar_unsealing`
+
+### Jar Sealing Recipe
+Used to seal unsealed jars with a lid.
+
+```json
+{
+  "type": "jammies:jar_sealing",
+  "jar": {
+    "item": "tfc:jar/green_apple_unsealed"
+  },
+  "lid": {
+    "tag": "jammies:lids"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc:jar/green_apple"
+  }
+}
+``` 
+### Fields
+- `jar` : The unsealed jar item.
+- `lid` : The lid ingredient or tag (usually jammies:lids).
+- `result` : The sealed jar output.
+
+### Jar Unsealing Recipe
+```json 
+{
+  "type": "jammies:jar_unsealing",
+  "jar": {
+    "item": "tfc:jar/green_apple"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc:jar/green_apple_unsealed"
+  }
+}
+```
+
+### Fields
+- `jar`: The sealed jar input.
+- `result`: The unsealed jar output.
+- `always_return_lid` (optional : (`true`/`false`)) : When `true` the return chance is ignored and the lid is always returned.
