@@ -88,4 +88,4 @@ Used to seal unsealed jars with a lid.
 
 
 ### Modifiers
-- All above recipes support `TFC modifiers`
+- All above recipes support TFC `ItemStackModifiers`
