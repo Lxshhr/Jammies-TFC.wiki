@@ -5,7 +5,7 @@ The mod allows you to add **new lids** and custom jam recipes using datapacks.
 
 ## Adding a new Lid
 To add a new lid, create a JSON file inside:  
-```data/<your_namespace>/jammies/lid_properties/yourlid.json```
+```data/<your_namespace>/jammies/lid/yourlid.json```
 
 ### Example: 
 
@@ -81,3 +81,11 @@ Used to seal unsealed jars with a lid.
 - `jar`: The sealed jar input.
 - `result`: The unsealed jar output.
 - `always_return_lid` (optional : (`true`/`false`)) : When `true` the return chance is ignored and the lid is always returned.
+
+
+### Right-Click Unsealing
+- There is no recipe addition for right-click unsealing, it works as long as there is a valid `Unsealing Recipe` for the Jar
+
+
+### Modifiers
+- All above recipes support `TFC modifiers`
