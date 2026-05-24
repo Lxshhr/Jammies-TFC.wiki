@@ -20,7 +20,7 @@ To add a new lid, create a JSON file inside:
 ```
 ### Fields
 - `lid_item` : The item to use as a lid. Must reference an existing item.
-- `return_chance` : Chance (between 0.0 – 1.0) for the lid to be returned when unsealing. 
+- `return_chance` (Optional) : Chance (between 0.0 – 1.0) for the lid to be returned when unsealing, defaults to 1.0. 
 - `translation_key` (optional) : Custom name translation key for the lid. If not included, the default item name is used. 
 
 After adding your lid, include it in the ```jammies:lids``` item tag:
@@ -87,5 +87,6 @@ Used to seal unsealed jars with a lid.
 - There is no recipe addition for right-click unsealing, it works as long as there is a valid `Unsealing Recipe` for the Jar
 
 
-### Modifiers
-- All above recipes support TFC `ItemStackModifiers`
+## Modifiers
+- `jammies:copy_lid` : Copies the lid information from the input to the output
+- `jammies:copy_date` : Copies the exact date info from the input to the output
