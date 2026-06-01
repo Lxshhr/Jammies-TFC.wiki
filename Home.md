@@ -89,4 +89,5 @@ Used to seal unsealed jars with a lid.
 
 ## Modifiers
 - `jammies:copy_lid` : Copies the lid information from the input to the output
+- `jammies:add_lid` : Add the lid used information to the output
 - `jammies:copy_date` : Copies the exact date info from the input to the output
